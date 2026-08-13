@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sweet Crumbs Bakery</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:Arial,sans-serif;background:#fff8f5;color:#402c29}
+header{position:sticky;top:0;z-index:100;background:rgba(255,248,245,.95);backdrop-filter:blur(15px);border-bottom:1px solid #ead8d1}
+.navbar{max-width:1200px;margin:auto;padding:18px 25px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:Georgia,serif;font-size:26px;font-weight:bold;color:#9b4658}
+nav{display:flex;gap:25px}nav a{text-decoration:none;color:#503d38;font-weight:bold;transition:.3s}nav a:hover{color:#b84e63}
+.cart-button{border:0;background:#9b4658;color:white;padding:11px 18px;border-radius:25px;cursor:pointer;font-weight:bold;transition:.3s}.cart-button:hover{transform:scale(1.05);background:#7e3748}
+.hero{min-height:520px;display:flex;align-items:center;justify-content:center;text-align:center;padding:50px 20px;background:radial-gradient(circle at top left,#ffdfe5,transparent 35%),radial-gradient(circle at bottom right,#ffe6cc,transparent 35%)}
+.hero-content{animation:fadeUp 1s ease}.hero h1{font-family:Georgia,serif;font-size:clamp(45px,7vw,75px);line-height:1.05;margin-bottom:20px}.hero h1 span{color:#b44d62}.hero p{max-width:650px;margin:auto;color:#735f59;font-size:18px;line-height:1.6;margin-bottom:30px}
+.hero-btn{display:inline-block;text-decoration:none;background:#9b4658;color:white;padding:15px 27px;border-radius:30px;font-weight:bold;transition:.3s}.hero-btn:hover{transform:translateY(-4px);box-shadow:0 10px 25px rgba(155,70,88,.3)}
+.shop{max-width:1200px;margin:auto;padding:70px 20px}.section-title{text-align:center;margin-bottom:35px}.section-title h2{font-family:Georgia,serif;font-size:42px}.section-title p{color:#806d67;margin-top:8px}
+.search-box{max-width:550px;margin:auto;margin-bottom:25px}.search-box input{width:100%;padding:15px 20px;border:1px solid #e5d1ca;border-radius:30px;outline:none;font-size:15px}.search-box input:focus{border-color:#9b4658}
+.categories{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:35px}.category{border:1px solid #e3cdc5;background:white;padding:9px 17px;border-radius:25px;cursor:pointer;font-weight:bold;transition:.3s}.category:hover,.category.active{background:#9b4658;color:white;transform:translateY(-2px)}
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}.product{background:white;border-radius:20px;overflow:hidden;border:1px solid #efddd7;transition:transform .35s ease,box-shadow .35s ease}.product:hover{transform:translateY(-8px);box-shadow:0 15px 35px rgba(70,40,35,.13)}
+.product-image{height:190px;display:flex;align-items:center;justify-content:center;font-size:85px;background:#fff0eb}.product-info{padding:18px}.product-info h3{font-family:Georgia,serif;font-size:21px;margin-bottom:7px}.product-info p{color:#89736d;font-size:13px;min-height:40px;line-height:1.4}.price-row{display:flex;justify-content:space-between;align-items:center;margin-top:15px}.price{color:#a54558;font-size:18px;font-weight:bold}.add-btn{border:0;background:#f3d2d8;color:#7f3949;padding:9px 14px;border-radius:20px;cursor:pointer;font-weight:bold;transition:.3s}.add-btn:hover{background:#9b4658;color:white;transform:scale(1.05)}
+.cart-ribbon{position:fixed;top:18px;left:50%;transform:translate(-50%,-160px) rotate(-2deg);opacity:0;z-index:9999;pointer-events:none;transition:transform .7s cubic-bezier(.68,-.55,.27,1.55),opacity .35s ease}.cart-ribbon.show{transform:translate(-50%,0) rotate(-2deg);opacity:1}
+.ribbon-content{position:relative;min-width:340px;padding:15px 30px;background:linear-gradient(135deg,#984454,#bd5d70);color:white;text-align:center;font-family:Georgia,serif;font-size:17px;font-weight:bold;border-radius:5px;box-shadow:0 12px 25px rgba(70,30,35,.3),inset 0 1px rgba(255,255,255,.3);overflow:hidden}.ribbon-content::after{content:"";position:absolute;top:0;left:-100%;width:50%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);animation:shine 1s ease}
+.ribbon-tail{position:absolute;top:6px;width:38px;height:48px;background:#773342;z-index:-1}.ribbon-tail.left{left:-28px;clip-path:polygon(100% 0,0 20%,70% 50%,0 80%,100% 100%)}.ribbon-tail.right{right:-28px;clip-path:polygon(0 0,100% 20%,30% 50%,100% 80%,0 100%)}
+.cart-overlay{position:fixed;inset:0;background:rgba(40,25,22,.5);z-index:500;display:none}.cart-overlay.show{display:block}.cart{position:absolute;right:0;top:0;width:min(430px,100%);height:100%;background:white;padding:25px;overflow-y:auto;animation:slideIn .35s ease}.cart-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px}.cart-header h2{font-family:Georgia,serif}.close-cart{width:35px;height:35px;border:0;border-radius:50%;background:#f5e9e5;cursor:pointer;font-size:20px}.cart-item{display:flex;gap:12px;padding:15px 0;border-bottom:1px solid #eee0dc}.cart-item-icon{width:55px;height:55px;display:flex;align-items:center;justify-content:center;background:#fff0eb;border-radius:12px;font-size:28px}.cart-item-details{flex:1}.cart-item-details h4{margin-bottom:5px}.cart-item-details small{color:#9b8780}.quantity{display:flex;align-items:center;gap:8px;margin-top:8px}.quantity button{width:26px;height:26px;border:0;border-radius:50%;background:#f3d8dc;color:#753542;cursor:pointer}.remove{border:0;background:none;color:#d54c5f;cursor:pointer;margin-top:7px}.cart-footer{margin-top:25px;padding-top:20px;border-top:1px solid #eee0dc}.total{display:flex;justify-content:space-between;font-size:21px;font-weight:bold;margin-bottom:18px}.checkout{width:100%;border:0;background:#9b4658;color:white;padding:15px;border-radius:12px;cursor:pointer;font-weight:bold;transition:.3s}.checkout:hover{background:#7e3748;transform:translateY(-2px)}.empty{text-align:center;padding:60px 10px;color:#927d76}
+.modal{position:fixed;inset:0;background:rgba(40,25,22,.55);z-index:1000;display:none;justify-content:center;align-items:center;padding:20px}.modal.show{display:flex}.modal-box{width:100%;max-width:480px;background:white;border-radius:20px;padding:30px;animation:fadeUp .3s ease}.modal-box h2{font-family:Georgia,serif;margin-bottom:20px}.modal-box input,.modal-box textarea{width:100%;padding:13px;margin-bottom:12px;border:1px solid #e4d2cc;border-radius:10px;outline:none;font-family:inherit}.modal-box textarea{resize:vertical}.place-order{width:100%;border:0;background:#9b4658;color:white;padding:14px;border-radius:10px;cursor:pointer;font-weight:bold}.cancel{width:100%;margin-top:10px;border:0;background:#f4e9e5;padding:12px;border-radius:10px;cursor:pointer}
+footer{background:#432b29;color:#fff1eb;text-align:center;padding:35px 20px}footer h3{font-family:Georgia,serif;font-size:25px;margin-bottom:8px}
+@keyframes fadeUp{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:translateY(0)}}@keyframes slideIn{from{transform:translateX(100%)}to{transform:translateX(0)}}@keyframes shine{0%{left:-100%}100%{left:150%}}
+@media(max-width:1000px){.products{grid-template-columns:repeat(3,1fr)}}@media(max-width:750px){nav{display:none}.products{grid-template-columns:repeat(2,1fr)}.hero h1{font-size:52px}}
+@media(max-width:600px){.navbar{padding:15px}.logo{font-size:21px}.cart-button{padding:9px 13px}.hero{min-height:450px;padding:40px 15px}.hero h1{font-size:45px}.hero p{font-size:16px}.shop{padding:50px 15px}.section-title h2{font-size:34px}.products{grid-template-columns:1fr}.cart-ribbon{width:88%;top:12px}.ribbon-content{min-width:0;width:100%;padding:13px 12px;font-size:14px}.ribbon-tail{width:25px;height:38px}.ribbon-tail.left{left:-18px}.ribbon-tail.right{right:-18px}}
+@media(max-width:400px){.hero h1{font-size:39px}.categories{gap:6px}.category{padding:8px 12px;font-size:12px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+
+<div id="cartRibbon" class="cart-ribbon">
+  <div class="ribbon-tail left"></div>
+  <div class="ribbon-content">🧁 <span id="ribbonMessage">Item added to cart!</span> 🎀</div>
+  <div class="ribbon-tail right"></div>
+</div>
+
+<header>
+<div class="navbar">
+  <div class="logo">🍰 Sweet Crumbs</div>
+  <nav><a href="#home">Home</a><a href="#shop">Shop</a></nav>
+  <button class="cart-button" onclick="openCart()">🛒 Cart <span id="cartCount">0</span></button>
+</div>
+</header>
+
+<section class="hero" id="home">
+<div class="hero-content">
+  <h1>Freshly Baked,<br><span>Made With Love.</span></h1>
+  <p>Delicious cakes, cupcakes, pastries and cookies baked fresh for every special moment.</p>
+  <a href="#shop" class="hero-btn">Explore Bakery 🍪</a>
+</div>
+</section>
+
+<section class="shop" id="shop">
+<div class="section-title"><h2>Our Delicious Collection</h2><p>Choose your favorite sweet treat.</p></div>
+<div class="search-box"><input type="text" id="searchInput" placeholder="🔍 Search cakes, cookies..." oninput="searchProducts()"></div>
+<div class="categories">
+  <button class="category active" onclick="filterCategory('all',this)">All</button>
+  <button class="category" onclick="filterCategory('cake',this)">🎂 Cakes</button>
+  <button class="category" onclick="filterCategory('cupcake',this)">🧁 Cupcakes</button>
+  <button class="category" onclick="filterCategory('cookie',this)">🍪 Cookies</button>
+  <button class="category" onclick="filterCategory('pastry',this)">🥐 Pastries</button>
+</div>
+<div class="products" id="products"></div>
+</section>
+
+<div class="cart-overlay" id="cartOverlay" onclick="closeCartOutside(event)">
+<div class="cart" onclick="event.stopPropagation()">
+  <div class="cart-header"><h2>🛒 Your Cart</h2><button class="close-cart" onclick="closeCart()">×</button></div>
+  <div id="cartItems"></div>
+  <div class="cart-footer">
+    <div class="total"><span>Total</span><span id="cartTotal">₹0</span></div>
+    <button class="checkout" onclick="openCheckout()">Proceed to Checkout</button>
+  </div>
+</div>
+</div>
+
+<div class="modal" id="checkoutModal">
+<div class="modal-box">
+  <h2>🍰 Complete Your Order</h2>
+  <input type="text" id="customerName" placeholder="Your Name">
+  <input type="tel" id="customerPhone" placeholder="Phone Number">
+  <textarea id="customerAddress" rows="3" placeholder="Delivery Address"></textarea>
+  <button class="place-order" onclick="placeOrder()">Place Order</button>
+  <button class="cancel" onclick="closeCheckout()">Cancel</button>
+</div>
+</div>
+
+<footer><h3>🍰 Sweet Crumbs Bakery</h3><p>Freshly baked happiness, delivered to your door.</p></footer>
+
+<script>
+const products=[
+{id:1,name:"Chocolate Dream Cake",category:"cake",price:499,icon:"🎂",description:"Rich chocolate cake with creamy chocolate frosting."},
+{id:2,name:"Strawberry Cake",category:"cake",price:549,icon:"🍓",description:"Soft vanilla sponge with fresh strawberry cream."},
+{id:3,name:"Red Velvet Cake",category:"cake",price:599,icon:"❤️",description:"Classic red velvet cake with cream cheese frosting."},
+{id:4,name:"Vanilla Cupcake",category:"cupcake",price:99,icon:"🧁",description:"Soft vanilla cupcake with delicious frosting."},
+{id:5,name:"Chocolate Cupcake",category:"cupcake",price:119,icon:"🧁",description:"Moist chocolate cupcake with creamy topping."},
+{id:6,name:"Butter Cookies",category:"cookie",price:149,icon:"🍪",description:"Crispy buttery cookies baked to perfection."},
+{id:7,name:"Chocolate Chip Cookies",category:"cookie",price:179,icon:"🍪",description:"Classic cookies loaded with chocolate chips."},
+{id:8,name:"Fresh Croissant",category:"pastry",price:129,icon:"🥐",description:"Flaky golden croissant baked fresh every morning."},
+{id:9,name:"Cream Pastry",category:"pastry",price:149,icon:"🍰",description:"Light pastry filled with delicious fresh cream."},
+{id:10,name:"Blueberry Muffin",category:"pastry",price:139,icon:"🫐",description:"Soft muffin packed with juicy blueberries."},
+{id:11,name:"Donut",category:"pastry",price:89,icon:"🍩",description:"Soft glazed donut with sweet chocolate topping."},
+{id:12,name:"Macarons",category:"cookie",price:299,icon:"🍬",description:"Colorful French macarons with creamy fillings."}
+];
+
+let cart=JSON.parse(localStorage.getItem("bakeryCart"))||[];
+let currentCategory="all";
+let ribbonTimer;
+
+function displayProducts(list=products){
+ const container=document.getElementById("products");
+ container.innerHTML="";
+ if(!list.length){container.innerHTML='<div style="grid-column:1/-1;text-align:center;padding:50px"><h3>No products found 😢</h3><p>Try another search.</p></div>';return;}
+ list.forEach(p=>{
+  container.innerHTML+=`<div class="product"><div class="product-image">${p.icon}</div><div class="product-info"><h3>${p.name}</h3><p>${p.description}</p><div class="price-row"><span class="price">₹${p.price}</span><button class="add-btn" onclick="addToCart(${p.id})">+ Add</button></div></div></div>`;
+ });
+}
+
+function addToCart(id){
+ const product=products.find(p=>p.id===id);
+ const existing=cart.find(item=>item.id===id);
+ if(existing) existing.quantity++;
+ else cart.push({...product,quantity:1});
+ saveCart();
+ showCartRibbon(product.name);
+}
+
+function showCartRibbon(productName){
+ const ribbon=document.getElementById("cartRibbon");
+ const message=document.getElementById("ribbonMessage");
+ message.textContent=`${productName} added to cart!`;
+ ribbon.classList.remove("show");
+ void ribbon.offsetWidth;
+ ribbon.classList.add("show");
+ clearTimeout(ribbonTimer);
+ ribbonTimer=setTimeout(()=>ribbon.classList.remove("show"),2500);
+}
+
+function saveCart(){
+ localStorage.setItem("bakeryCart",JSON.stringify(cart));
+ updateCart();
+}
+
+function updateCart(){
+ const items=document.getElementById("cartItems");
+ const count=document.getElementById("cartCount");
+ const totalElement=document.getElementById("cartTotal");
+ let total=0,quantity=0;
+ items.innerHTML="";
+ if(!cart.length) items.innerHTML='<div class="empty"><div style="font-size:60px">🛒</div><h3>Your cart is empty</h3><p>Add something delicious!</p></div>';
+ cart.forEach(item=>{
+  total+=item.price*item.quantity;
+  quantity+=item.quantity;
+  items.innerHTML+=`<div class="cart-item"><div class="cart-item-icon">${item.icon}</div><div class="cart-item-details"><h4>${item.name}</h4><small>₹${item.price} each</small><div class="quantity"><button onclick="changeQuantity(${item.id},-1)">−</button><span>${item.quantity}</span><button onclick="changeQuantity(${item.id},1)">+</button></div><button class="remove" onclick="removeFromCart(${item.id})">Remove</button></div></div>`;
+ });
+ count.textContent=quantity;
+ totalElement.textContent=`₹${total}`;
+}
+
+function changeQuantity(id,change){
+ const item=cart.find(item=>item.id===id);
+ if(!item)return;
+ item.quantity+=change;
+ if(item.quantity<=0)cart=cart.filter(item=>item.id!==id);
+ saveCart();
+}
+
+function removeFromCart(id){
+ cart=cart.filter(item=>item.id!==id);
+ saveCart();
+}
+
+function openCart(){document.getElementById("cartOverlay").classList.add("show")}
+function closeCart(){document.getElementById("cartOverlay").classList.remove("show")}
+function closeCartOutside(event){if(event.target.id==="cartOverlay")closeCart()}
+
+function filterCategory(category,button){
+ currentCategory=category;
+ document.querySelectorAll(".category").forEach(btn=>btn.classList.remove("active"));
+ button.classList.add("active");
+ applyFilters();
+}
+
+function searchProducts(){applyFilters()}
+
+function applyFilters(){
+ const search=document.getElementById("searchInput").value.toLowerCase().trim();
+ const filtered=products.filter(p=>(currentCategory==="all"||p.category===currentCategory)&&(p.name.toLowerCase().includes(search)||p.description.toLowerCase().includes(search)));
+ displayProducts(filtered);
+}
+
+function openCheckout(){
+ if(!cart.length){alert("Your cart is empty! 🍰");return}
+ document.getElementById("checkoutModal").classList.add("show");
+}
+
+function closeCheckout(){document.getElementById("checkoutModal").classList.remove("show")}
+
+function placeOrder(){
+ const name=document.getElementById("customerName").value.trim();
+ const phone=document.getElementById("customerPhone").value.trim();
+ const address=document.getElementById("customerAddress").value.trim();
+ if(!name||!phone||!address){alert("Please fill in all details.");return}
+ const orderNumber=Math.floor(100000+Math.random()*900000);
+ alert(`🎉 Order Placed Successfully!\n\nThank you, ${name}!\n\nOrder ID: #${orderNumber}\n\nYour delicious treats are on the way! 🍰`);
+ cart=[];
+ saveCart();
+ closeCheckout();
+ closeCart();
+ document.getElementById("customerName").value="";
+ document.getElementById("customerPhone").value="";
+ document.getElementById("customerAddress").value="";
+}
+
+displayProducts();
+updateCart();
+</script>
+</body>
+</html>
